@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="checkout-container">
+    <h2>Checkout Page 🧾</h2>
+    <form id="checkout-form">
+      <label>Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label>Phone Number:</label>
+      <input type="tel" id="phone" required pattern="[0-9]{10}" maxlength="10">
+
+      <label>Address:</label>
+      <textarea id="address" required></textarea>
+
+      <h3>Order Summary</h3>
+      <ul id="order-items"></ul>
+      <p id="order-total">Total: ₹0</p>
+
+      <button type="submit">Place Order ✅</button>
+    </form>
+  </div>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const orderList = document.getElementById("order-items");
+    const orderTotal = document.getElementById("order-total");
+    const form = document.getElementById("checkout-form");
+
+    let totalPrice = 0;
+    cart.forEach(item => {
+      const li = document.createElement("li");
+      li.textContent = `${item.name} - ₹${item.price}`;
+      orderList.appendChild(li);
+      totalPrice += item.price;
+    });
+    orderTotal.textContent = `Total: ₹${totalPrice}`;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      alert("🎉 Order placed successfully!\nThank you for shopping with us!");
+      localStorage.removeItem("cart");
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
